@@ -75,6 +75,13 @@ STYLES = {
         "pill_text": (4, 40, 44), "accent": (64, 255, 190),
         "progress": (64, 255, 190),
     },
+    "quiz": {     # midnight blue, amber answer highlight, muted teal accent
+        "bg_top": (20, 30, 62), "bg_bottom": (42, 36, 70),
+        "text": (248, 250, 252), "highlight": (20, 30, 62),
+        "highlight_bg": (255, 211, 92), "pill_bg": (255, 211, 92),
+        "pill_text": (20, 30, 62), "accent": (38, 92, 96),
+        "progress": (255, 211, 92),
+    },
 }
 
 DEMO_SCRIPT = """[ROZ KA SCENE] Alarm 6 baje ka tha

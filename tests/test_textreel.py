@@ -52,5 +52,24 @@ class Styles(unittest.TestCase):
             self.assertEqual(set(style), keys, name)
 
 
+    def test_quiz_palette_is_distinct_and_readable(self):
+        quiz = textreel.STYLES["quiz"]
+        self.assertTrue(all(quiz != style for name, style in textreel.STYLES.items()
+                            if name != "quiz"))
+
+        def luminance(rgb):
+            channels = [channel / 255 for channel in rgb]
+            linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+                      for c in channels]
+            return sum(c * weight for c, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+        for fg, bg in (("text", "bg_top"), ("text", "bg_bottom"),
+                       ("highlight", "highlight_bg"), ("pill_text", "pill_bg"),
+                       ("progress", "accent")):
+            with self.subTest(fg=fg, bg=bg):
+                low, high = sorted((luminance(quiz[fg]), luminance(quiz[bg])))
+                self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5)
+
+
 if __name__ == "__main__":
     unittest.main()

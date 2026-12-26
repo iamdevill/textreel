@@ -56,12 +56,13 @@ to also save a cover image.
 | `creator` | Dark studio blue/magenta |
 | `minimal` | Clean white/black |
 | `facts` | Deep teal with mint highlight |
+| `quiz` | Midnight blue with amber highlights and muted teal accents |
 
 ## Roadmap
 
 - [ ] Background photo/video per scene
 - [ ] Word timing from a voice file (forced alignment)
-- [ ] More presets: news, shayari, quiz
+- [ ] More presets: news, shayari
 - [ ] Web version: paste script, download reel
 
 ## Contributing
